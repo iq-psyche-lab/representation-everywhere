@@ -1,0 +1,188 @@
+# =============================================================================
+# Representation Everywhere — .gitignore  (Psyche L6 Synthesis)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy / Torch cache ──────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth          # torch 표상 추출 체크포인트
+*.safetensors
+
+# ── 표상 횡단 실험 산출물 ────────────────────────────────────────────────────
+# 층위별 RDM, RSA 상관, 뇌-AI CKA, Hopfield 재구성, 프로빙, 재귀 자기표상의 직렬화 결과
+rdm_cache/             # 표상 비유사성 행렬
+rsa_runs/              # 층위 간 Spearman RSA
+cka_runs/              # 뇌-AI 선형/RBF CKA 정렬
+hopfield_runs/         # 어트랙터 재구성 동역학
+probing_runs/          # 선형 프로빙 결과
+self_model_sims/       # 재귀적 자기표상 고정점 토이모델
+activations/           # 추출된 신경망/모델 활성
+*.rdm
+*.acts
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 네 층위 지도 · 동형성 3축 도식
+# Ch2: 신경 부호 통일 · 표상 공간 다양체
+# Ch3: 지각 가설 · Hopfield 재구성 · 개념/언어 임베딩
+# Ch4: PSM 도식 · 재귀 고정점 · 투명성
+# Ch5: RSA 수렴 행렬 · CKA 히트맵 · V1↔CNN·IT↔CNN·언어피질↔LLM
+# Ch6: 횡단 동형성 지도 · 표상→경험 간극
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 매개변수 sweep ───────────────────────────────────────────────────────────
+# 잡음 수준 sweep · CKA 커널 sweep · 프로빙 정규화 앙상블
+sweeps/
+param_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+ensemble_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── 임시 검증 스크립트 ───────────────────────────────────────────────────────
+# 문서 코드 블록 실행 검증용 임시 파일
+_exp*.py
+_tmp*.py
+_scratch*.py
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── 데이터 (대용량 모델 가중치·신경 데이터는 제외) ───────────────────────────
+# 주의: fMRI/EEG 등 신경 데이터는 IRB·개인정보 정책에 따라 커밋 금지
+#       사전학습 모델 가중치는 용량 문제로 제외하고 다운로드 스크립트로 관리
+data/
+datasets/
+raw/
+processed/
+models/                # 대용량 사전학습 가중치
+!data/.gitkeep
